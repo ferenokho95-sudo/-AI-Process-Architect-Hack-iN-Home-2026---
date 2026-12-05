@@ -1,5 +1,6 @@
 import hashlib
 import json
+import base64
 from pathlib import Path
 
 import pandas as pd
@@ -12,11 +13,16 @@ from architect.visualization import process_dot
 
 st.set_page_config(page_title="AI Process Architect", page_icon="🔴", layout="wide")
 st.markdown(f"<style>{(Path(__file__).parent / 'assets/theme.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+hero_image = base64.b64encode((Path(__file__).parent / "assets/alfa-editorial.jpg").read_bytes()).decode("ascii")
 st.markdown('''<div class="product-header"><div class="product-mark">AI</div>
 <div class="product-wordmark">Process Architect<span>Hack iN Home 2026</span></div>
 <div class="product-status">● Локальный режим</div></div>''', unsafe_allow_html=True)
-st.title("AI Process Architect")
-st.caption("Учебный прототип · синтетические данные · детерминированные правила · LLM выключен")
+st.markdown(f'''<section class="editorial-hero"><div class="hero-copy">
+<div class="hero-eyebrow">АНАЛИТИКА БИЗНЕС-ПРОЦЕССОВ</div>
+<h1>AI Process<br>Architect</h1>
+<p>От модели процесса к обоснованным решениям.</p>
+<div class="hero-note">Учебный прототип · синтетические данные · LLM выключен</div></div>
+<img src="data:image/jpeg;base64,{hero_image}" alt="Объёмная композиция с телефоном на красном фоне из предоставленного референса"></section>''', unsafe_allow_html=True)
 
 
 def replace_scenario(value):

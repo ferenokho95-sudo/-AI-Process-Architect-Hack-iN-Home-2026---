@@ -22,7 +22,7 @@
 
 ## Содержание презентации
 
-Готовые файлы: [HTML](presentation.html) и [PDF](presentation.pdf).
+Готовые файлы: [HTML](presentation.html) и [актуальный PDF](presentation-alfa.pdf).
 В HTML листать стрелками. PDF предназначен для отправки и показа без браузерного управления.
 
 1. AI Process Architect. Учебный прототип анализа процессов. Имена защищающих.

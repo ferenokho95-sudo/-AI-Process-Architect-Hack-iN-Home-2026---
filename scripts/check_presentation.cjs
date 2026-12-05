@@ -10,12 +10,14 @@ const fs = require('node:fs/promises');
   await page.goto(pathToFileURL(path.join(root,'docs/presentation.html')).href);
   for(let i=0;i<7;i++){
     await page.evaluate(n=>show(n),i);
+    await page.evaluate(()=>document.fonts.ready);
+    await page.waitForTimeout(150);
     const slide=page.locator('.slide.active');
     const over=await slide.evaluate(s=>[...s.querySelectorAll('h1,h2,h3,p,li,table,.source')].filter(e=>{const r=e.getBoundingClientRect(),b=s.getBoundingClientRect();return r.right>b.right||r.bottom>b.bottom||r.left<b.left||r.top<b.top}).map(e=>e.textContent));
     if(over.length) throw Error(`Slide ${i+1} overflow: ${over}`);
     await slide.screenshot({path:path.join(root,`tmp/slides/slide-${i+1}.png`)});
   }
-  await page.pdf({path:path.join(root,'docs/presentation.pdf'),printBackground:true,preferCSSPageSize:true});
+  await page.pdf({path:path.join(root,'docs/presentation-alfa.pdf'),printBackground:true,preferCSSPageSize:true});
   await browser.close();
   console.log('7 presentation slides rendered; no content outside slide bounds');
 })().catch(e=>{console.error(e);process.exit(1)});
