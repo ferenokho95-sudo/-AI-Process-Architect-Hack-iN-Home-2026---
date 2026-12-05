@@ -7,8 +7,9 @@ def process_dot(process: Process, overrides=None) -> str:
     overrides = overrides or {}
     dot = Digraph()
     dot.attr(rankdir="TB", bgcolor="transparent", nodesep="0.35", ranksep="0.35")
-    dot.attr("node", shape="box", style="rounded,filled", fontname="Arial", fontsize="11")
-    colors = {"allow": "#dbeafe", "human_review": "#fef3c7", "manual_only": "#fee2e2"}
+    dot.attr("node", shape="box", style="rounded,filled", fontname="Arial", fontsize="11", color="#dadada", fontcolor="#171717", penwidth="1", margin="0.22,0.18")
+    dot.attr("edge", color="#9b9b9b", arrowsize="0.7")
+    colors = {"allow": "#e8eddd", "human_review": "#f8dfc7", "manual_only": "#ffe2de"}
     # Internal node IDs prevent arbitrary uploaded identifiers from being interpreted as DOT ports.
     ids = {s.step_id: f"node{i}" for i, s in enumerate(process.steps)}
     for step in process.steps:

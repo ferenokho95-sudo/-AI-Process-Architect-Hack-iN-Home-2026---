@@ -1,5 +1,6 @@
 import hashlib
 import json
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -9,7 +10,11 @@ from architect.core import DATA, apply_assumptions, compare, empty_scenario, exp
 from architect.models import ComparisonContext, Technology
 from architect.visualization import process_dot
 
-st.set_page_config(page_title="AI Process Architect", page_icon="◈", layout="wide")
+st.set_page_config(page_title="AI Process Architect", page_icon="🔴", layout="wide")
+st.markdown(f"<style>{(Path(__file__).parent / 'assets/theme.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+st.markdown('''<div class="product-header"><div class="product-mark">AI</div>
+<div class="product-wordmark">Process Architect<span>Hack iN Home 2026</span></div>
+<div class="product-status">● Локальный режим</div></div>''', unsafe_allow_html=True)
 st.title("AI Process Architect")
 st.caption("Учебный прототип · синтетические данные · детерминированные правила · LLM выключен")
 
@@ -26,11 +31,14 @@ def save_override(process, payload):
 
 
 with st.sidebar:
+    st.markdown('<div class="sidebar-brand">Процессы<b>.</b></div>', unsafe_allow_html=True)
     st.header("Процесс As-Is")
     example = st.selectbox("Учебный пример", ["P001", "P002", "P003"])
     uploaded = st.file_uploader("Или загрузите JSON процесса", type=["json"], key="process_upload")
     st.caption("Загруженный файл имеет приоритет над выбранным примером. Один линейный процесс, до 30 этапов.")
-    st.markdown("**Легенда:** 🔵 allow · 🟡 human_review · 🔴 manual_only")
+    st.markdown('''<div class="policy-legend"><span><i class="allow"></i>allow · автоматизация допустима</span>
+<span><i class="review"></i>human_review · проверяет человек</span>
+<span><i class="manual"></i>manual_only · ручной этап</span></div>''', unsafe_allow_html=True)
 
 raw = uploaded.getvalue() if uploaded else (DATA / f"processes/{example}.json").read_bytes()
 fingerprint = hashlib.sha256(raw).hexdigest()
@@ -97,10 +105,19 @@ st.warning(metrics["effect_status"])
 as_tab, analysis_tab, to_tab, analytics_tab, export_tab = st.tabs(["As-Is • факты", "Анализ • рекомендации", "To-Be • допущения", "Аналитика", "Экспорт и методика"])
 
 with as_tab:
-    st.graphviz_chart(process_dot(process), width="content")
-    st.dataframe(pd.DataFrame([s.model_dump(mode="json") for s in process.steps]), hide_index=True)
-    st.json(metrics["as_is"])
-    st.caption("Метрики As-Is выше показаны в едином контексте сравнения. Исходный загруженный JSON доступен в экспорте.")
+    map_column, facts_column = st.columns([1, 1.3])
+    with map_column:
+        st.markdown("### Карта процесса")
+        st.graphviz_chart(process_dot(process), width="content")
+    with facts_column:
+        st.markdown("### Показатели этапов")
+        st.dataframe(pd.DataFrame([{
+            "Этап": s.name, "Роль": s.role, "Работа, мин": s.processing_min,
+            "Ожидание, мин": s.waiting_min, "Политика": s.automation_policy.value,
+        } for s in process.steps]), hide_index=True, width="stretch")
+        with st.expander("Детали расчёта As-Is"):
+            st.json(metrics["as_is"])
+        st.caption("Метрики As-Is показаны в едином контексте сравнения. Исходный загруженный JSON доступен в экспорте.")
 
 with analysis_tab:
     st.info(analysis["verdict"])
@@ -121,7 +138,7 @@ with analysis_tab:
             chosen = next((x for x in scenario.step_overrides if x.step_id == rec.step_id), None)
             st.caption("Статус: есть изменение в сценарии" if chosen else "Статус: рекомендация не применена")
             left, right = st.columns(2)
-            if left.button("Принять", key=f"accept_{rec.step_id}"):
+            if left.button("Принять", key=f"accept_{rec.step_id}", type="primary"):
                 save_override(process, rec.proposed.model_dump(mode="json", exclude_none=True))
                 st.rerun()
             if right.button("Отклонить / убрать изменение", key=f"reject_{rec.step_id}"):
