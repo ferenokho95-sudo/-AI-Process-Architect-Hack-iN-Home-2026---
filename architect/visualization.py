@@ -6,7 +6,7 @@ from architect.models import Process
 def process_dot(process: Process, overrides=None) -> str:
     overrides = overrides or {}
     dot = Digraph()
-    dot.attr(rankdir="LR", bgcolor="transparent")
+    dot.attr(rankdir="TB", bgcolor="transparent", nodesep="0.35", ranksep="0.35")
     dot.attr("node", shape="box", style="rounded,filled", fontname="Arial", fontsize="11")
     colors = {"allow": "#dbeafe", "human_review": "#fef3c7", "manual_only": "#fee2e2"}
     # Internal node IDs prevent arbitrary uploaded identifiers from being interpreted as DOT ports.

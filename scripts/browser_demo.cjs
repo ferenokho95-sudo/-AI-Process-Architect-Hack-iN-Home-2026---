@@ -1,0 +1,58 @@
+// Optional real-browser smoke check. Requires npm install --no-save playwright.
+const { chromium } = require('playwright');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+
+(async () => {
+  const root = path.resolve(__dirname, '..');
+  const dir = path.join(root, 'docs/media');
+  await fs.mkdir(dir, {recursive:true});
+  const executablePath = process.env.DEMO_BROWSER;
+  const browser = await chromium.launch({headless:true, ...(executablePath ? {executablePath} : {})});
+  const context = await browser.newContext({viewport:{width:1440,height:1000},
+    ...(process.env.RECORD_DEMO ? {recordVideo:{dir,size:{width:1440,height:1000}}} : {})});
+  const page = await context.newPage();
+  const pause = async () => {if (process.env.RECORD_DEMO) await page.waitForTimeout(10000);};
+  await page.goto('http://localhost:8501');
+  await page.getByText('Цикл To-Be, мин',{exact:true}).waitFor();
+  await page.waitForTimeout(1500);
+  await page.screenshot({path:path.join(dir,'01-as-is.png'),fullPage:true});
+  await pause();
+  await page.getByRole('tab',{name:'Анализ • рекомендации'}).click();
+  await page.getByText('Есть кандидаты для пилота.',{exact:false}).waitFor();
+  await page.screenshot({path:path.join(dir,'02-analysis.png'),fullPage:true});
+  await pause();
+  await page.getByRole('button',{name:'Принять',exact:true}).first().click();
+  await pause();
+  await page.getByRole('button',{name:'Контрольный To-Be из пакета',exact:true}).click();
+  await page.getByText('248.00',{exact:true}).waitFor();
+  await page.getByRole('tab',{name:'To-Be • допущения'}).click();
+  await page.waitForTimeout(1000);
+  await page.screenshot({path:path.join(dir,'03-to-be.png'),fullPage:true});
+  await pause();
+  await page.getByRole('spinbutton',{name:'Заявок в месяц',exact:true}).fill('2000');
+  await page.getByRole('spinbutton',{name:'Заявок в месяц',exact:true}).press('Enter');
+  await page.getByText('1,040,000.00',{exact:true}).waitFor();
+  await pause();
+  await page.getByRole('tab',{name:'Аналитика',exact:true}).click();
+  await page.screenshot({path:path.join(dir,'04-analytics.png'),fullPage:true});
+  await pause();
+  await page.getByRole('button',{name:'Сбросить сценарий',exact:true}).click();
+  await page.getByText('313.00',{exact:true}).waitFor();
+  const optimal = await fs.readFile(path.join(root,'data/official/processes/P003.json'));
+  await page.getByTestId('stFileUploader').first().locator('input[type=file]').setInputFiles({name:'new-process.json',mimeType:'application/json',buffer:optimal});
+  await page.getByText('6.30',{exact:true}).waitFor();
+  await page.getByRole('tab',{name:'Анализ • рекомендации'}).click();
+  await page.getByText('Менять не нужно:',{exact:false}).waitFor();
+  await page.screenshot({path:path.join(dir,'05-no-change.png'),fullPage:true});
+  await pause();
+  await page.getByTestId('stFileUploader').first().locator('input[type=file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{')});
+  await page.getByText('Некорректный JSON/UTF-8:',{exact:false}).waitFor();
+  await page.screenshot({path:path.join(dir,'06-validation.png'),fullPage:true});
+  await pause();
+  const video = page.video();
+  await context.close();
+  if (video) await fs.rename(await video.path(), path.join(dir,'demo.webm'));
+  await browser.close();
+  console.log('Browser import, graphs, decisions, context, reset, no-change and invalid upload: PASS');
+})().catch(err => {console.error(err); process.exit(1);});

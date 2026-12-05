@@ -54,10 +54,10 @@ analysis = analyze(process)
 with st.sidebar:
     st.divider()
     st.header("Сценарий To-Be")
-    if st.button("Сбросить сценарий", use_container_width=True):
+    if st.button("Сбросить сценарий", width="stretch"):
         replace_scenario(empty_scenario(process))
         st.rerun()
-    if example == "P001" and not uploaded and st.button("Контрольный To-Be из пакета", use_container_width=True):
+    if example == "P001" and not uploaded and st.button("Контрольный To-Be из пакета", width="stretch"):
         replace_scenario(load_scenario((DATA / "scenario_P001_to_be.json").read_bytes(), process))
         st.rerun()
     scenario_file = st.file_uploader("JSON сценария To-Be", type=["json"], key=f"scenario_upload_{fingerprint}")
@@ -97,7 +97,7 @@ st.warning(metrics["effect_status"])
 as_tab, analysis_tab, to_tab, analytics_tab, export_tab = st.tabs(["As-Is • факты", "Анализ • рекомендации", "To-Be • допущения", "Аналитика", "Экспорт и методика"])
 
 with as_tab:
-    st.graphviz_chart(process_dot(process), use_container_width=True)
+    st.graphviz_chart(process_dot(process), width="content")
     st.dataframe(pd.DataFrame([s.model_dump(mode="json") for s in process.steps]), hide_index=True)
     st.json(metrics["as_is"])
     st.caption("Метрики As-Is выше показаны в едином контексте сравнения. Исходный загруженный JSON доступен в экспорте.")
@@ -132,9 +132,9 @@ with analysis_tab:
 with to_tab:
     left, right = st.columns(2)
     left.markdown("**As-Is • факты**")
-    left.graphviz_chart(process_dot(process), use_container_width=True)
+    left.graphviz_chart(process_dot(process), width="content")
     right.markdown("**To-Be • гипотеза**")
-    right.graphviz_chart(process_dot(to_be, {x.step_id: x for x in scenario.step_overrides}), use_container_width=True)
+    right.graphviz_chart(process_dot(to_be, {x.step_id: x for x in scenario.step_overrides}), width="content")
     st.caption("Каждый этап и каждая связь сохранены. Без принятого предложения параметры не меняются.")
     for step in process.steps:
         change = next((x for x in scenario.step_overrides if x.step_id == step.step_id), None)

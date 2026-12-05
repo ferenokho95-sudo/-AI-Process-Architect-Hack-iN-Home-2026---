@@ -30,3 +30,18 @@ def test_ui_accept_and_reject():
     assert float(app.metric[3].value.replace(",", "")) > 0
     app.button(key="reject_s1").click().run(timeout=60)
     assert app.metric[3].value == "0.00"
+
+
+def test_ui_factor_editor_and_policy_error():
+    app = AppTest.from_file("app.py").run(timeout=60)
+    app.selectbox(key="mode_processing_1_s1").select("Множитель")
+    app.number_input(key="factor_processing_1_s1").set_value(0.5)
+    app.text_input(key="assumption_processing_1_s1").set_value("Проверяемая гипотеза пилота")
+    app.button(key="FormSubmitter:edit_1_s1-Сохранить параметры этапа").click().run(timeout=60)
+    assert not app.exception
+    assert app.metric[1].value == "64.00"
+    app.selectbox(key="tech_2_s4").select("rules_api")
+    app.button(key="FormSubmitter:edit_2_s4-Сохранить параметры этапа").click().run(timeout=60)
+    assert not app.exception
+    assert any("manual_only" in e.value for e in app.error)
+    assert app.metric[1].value == "64.00"
