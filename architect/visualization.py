@@ -1,0 +1,22 @@
+from graphviz import Digraph
+
+from architect.models import Process
+
+
+def process_dot(process: Process, overrides=None) -> str:
+    overrides = overrides or {}
+    dot = Digraph()
+    dot.attr(rankdir="LR", bgcolor="transparent")
+    dot.attr("node", shape="box", style="rounded,filled", fontname="Arial", fontsize="11")
+    colors = {"allow": "#dbeafe", "human_review": "#fef3c7", "manual_only": "#fee2e2"}
+    # Internal node IDs prevent arbitrary uploaded identifiers from being interpreted as DOT ports.
+    ids = {s.step_id: f"node{i}" for i, s in enumerate(process.steps)}
+    for step in process.steps:
+        change = overrides.get(step.step_id)
+        technology = change.technology.value if change else "без изменения"
+        label = f"{step.step_id} · {step.name}\n{step.role}\nРабота {step.processing_min:g} / ожидание {step.waiting_min:g} мин\n{technology} · {step.automation_policy.value}"
+        dot.node(ids[step.step_id], label=label, fillcolor=colors[step.automation_policy.value])
+    for step in process.steps:
+        for target in step.next_steps:
+            dot.edge(ids[step.step_id], ids[target])
+    return dot.source
