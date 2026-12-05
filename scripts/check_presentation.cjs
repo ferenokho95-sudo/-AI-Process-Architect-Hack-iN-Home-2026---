@@ -18,7 +18,8 @@ const fs = require('node:fs/promises');
     if(over.length) throw Error(`Slide ${i+1} overflow: ${over}`);
     await slide.screenshot({path:path.join(root,`tmp/slides/slide-${i+1}.png`)});
   }
-  await page.pdf({path:path.join(root,'docs/presentation-ruward.pdf'),printBackground:true,preferCSSPageSize:true});
+  const outputName=process.env.PRESENTATION_OUTPUT || 'presentation-team.pdf';
+  await page.pdf({path:path.join(root,'docs',outputName),printBackground:true,preferCSSPageSize:true});
   await browser.close();
   console.log(`${slideCount} presentation slides rendered; no content outside slide bounds`);
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,64 +1,64 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Process Architect — защита</title><link rel="stylesheet" href="presentation.css"></head><body><main>
+<title>AI Process Architect: защита</title><link rel="stylesheet" href="presentation.css"></head><body><main>
 <section class="slide cover dark active">
  <div class="cover-label">HACK IN HOME 2026</div><img class="cover-art" src="../assets/deck/X0.png" alt="3D-композиция из предоставленного референса">
- <div class="cover-text"><h1>AI Process<br>Architect</h1><p>Анализ бизнес-процессов<br>и проверяемый эффект To-Be</p></div>
+ <div class="cover-text"><h1>AI Process<br>Architect</h1><p>Расчёт трудозатрат<br>и вариантов оптимизации</p></div>
  <div class="cover-team">Каневская Елизавета<br>Ершов Илья</div><div class="disclosure">Учебный прототип. Синтетические данные</div>
 </section>
 <section class="slide red-slide intro">
- <div class="project-mark">AI</div><h2>О проекте</h2><p class="intro-copy"><strong>AI Process Architect</strong> помогает аналитику разобраться в процессе, найти узкие места и сравнить варианты оптимизации.</p>
- <p class="intro-second">Приложение строит <strong>As-Is</strong>, объясняет выбор технологии и рассчитывает <strong>To-Be</strong> по открытым формулам. Решение об изменениях остаётся за человеком.</p>
- <div class="intro-stats"><div><i></i><b>5</b><span>функций MVP</span></div><div><i></i><b>30</b><span>этапов в процессе</span></div></div>
+ <div class="project-mark">AI</div><h2>О проекте</h2><p class="intro-copy"><strong>AI Process Architect</strong> помогает аналитику найти задержки в процессе и сравнить варианты его улучшения.</p>
+ <p class="intro-second">В приложении можно посмотреть <strong>As-Is</strong>, выбрать изменения для <strong>To-Be</strong> и пересчитать KPI по открытым формулам. У каждой технологии есть обоснование. Изменения принимает аналитик.</p>
+ <div class="intro-stats"><div><i></i><b>5</b><span>функций в MVP</span></div><div><i></i><b>30</b><span>этапов максимум</span></div></div>
  <img class="intro-art" src="../assets/deck/X24.png" alt="Абстрактная объёмная композиция из референса">
  <div class="year">2026</div><div class="source">Источник: бриф кейса и официальный process.schema.json</div><div class="page">2</div>
 </section>
 <section class="slide features">
- <div class="project-mark">AI</div><div class="watermark">01</div><h2>Пять функций MVP</h2>
+ <div class="project-mark">AI</div><div class="watermark">01</div><h2>Пять функций в MVP</h2>
  <div class="feature-grid">
   <article class="feature"><h3>Импорт<br>и валидация</h3><p>JSON по схеме,<br>проверка связей</p><img src="../assets/deck/X7.png" alt="Ноутбук"></article>
   <article class="feature"><h3>Модель<br>As-Is</h3><p>Этапы, роли,<br>работа и ожидание</p><img src="../assets/deck/X15.png" alt="Приложение"></article>
-  <article class="feature"><h3>Объяснимый<br>анализ</h3><p>Проблема, признаки,<br>технология и риски</p><img src="../assets/deck/X34.png" alt="Диалоговые блоки"></article>
+  <article class="feature"><h3>Объяснимый<br>анализ</h3><p>Причины проблемы,<br>решение и риски</p><img src="../assets/deck/X34.png" alt="Диалоговые блоки"></article>
   <article class="feature"><h3>Вариант<br>To-Be</h3><p>Тот же граф,<br>новые параметры</p><img src="../assets/deck/X17.png" alt="Ручной контроль"></article>
   <article class="feature"><h3>Калькулятор<br>эффектов</h3><p>Редактируемые<br>допущения и KPI</p><img src="../assets/deck/X11.png" alt="Калькулятор"></article>
- </div><p class="feature-note">Без корпоративной инфраструктуры и ключей API.<br>LLM выключен, анализ работает по раскрытым правилам.</p>
+ </div><p class="feature-note">Для запуска не нужны системы банка или ключи API.<br>Анализ работает по правилам команды, без вызова LLM.</p>
  <div class="year">2026</div><div class="source">Источник: требования MVP. Реализация: app.py, architect/core.py</div><div class="page">3</div>
 </section>
 <section class="slide model">
  <div class="project-mark">AI</div><div class="watermark">02</div><h2>Как строится To-Be</h2>
- <div class="model-copy"><p><strong class="accent">Исходный снимок As-Is</strong> сохраняется. Каждый сценарий начинается с первоначальных значений.</p>
- <p>Пользователь принимает рекомендации, задаёт время или коэффициенты. <strong>Этапы, связи и политики</strong> остаются прежними.</p>
- <p>Объём и ставка применяются к обеим моделям. Изменение ожидания требует <strong>отдельной гипотезы</strong>.</p></div>
+ <div class="model-copy"><p>Каждый сценарий использует <strong class="accent">исходные значения As-Is</strong>. Правки To-Be их не перезаписывают.</p>
+ <p>Пользователь выбирает рекомендации и задаёт время или коэффициенты. Приложение сохраняет <strong>этапы, связи и политики</strong>.</p>
+ <p>Объём и ставка одинаковы для обеих моделей. Для изменения ожидания нужно <strong>отдельное объяснение</strong>.</p></div>
  <img class="model-art" src="../assets/deck/X30.png" alt="Многослойная 3D-модель из референса">
  <div class="year">2026</div><div class="source">Источник: TO_BE_RULES, CALCULATION_RULES</div><div class="page">4</div>
 </section>
 <section class="slide dark effect">
- <div class="project-mark">AI</div><h2>Эффект в контрольном сценарии</h2><p class="effect-subtitle">Параметры организаторов для P001, пользовательские гипотезы</p>
+ <div class="project-mark">AI</div><h2>Расчёт на контрольном примере</h2><p class="effect-subtitle">P001 с заданными организаторами допущениями</p>
  <div class="effect-main"><div class="cycle"><div><span>As-Is</span><strong>313</strong><small>минут на заявку</small></div><div class="cycle-arrow">→</div><div><span>To-Be</span><strong>248</strong><small>минут на заявку</small></div></div>
  <table><tr><th>На один экземпляр</th><th>As-Is</th><th>To-Be</th></tr><tr><td>Работа, мин</td><td>68</td><td>42</td></tr><tr><td>Ожидание, мин</td><td>245</td><td>206</td></tr></table></div>
- <div class="effect-savings"><strong>433,33 ч</strong><span>высвобождение в месяц</span><strong class="accent">520 000 ₽</strong><span>валовая экономия в месяц</span></div>
+ <div class="effect-savings"><strong>433,33 ч</strong><span>экономия времени в месяц</span><strong class="accent">520 000 ₽</strong><span>валовая экономия в месяц</span></div>
  <img class="effect-art" src="../assets/deck/X19.png" alt="Объёмные монеты из референса">
- <p class="effect-caveat">1 000 операций/мес, 1 200 ₽/ч. До расходов на внедрение и сопровождение.<br>Гипотеза эффекта, не подтверждённый прогноз и не ROI.</p>
+ <p class="effect-caveat">1 000 операций/мес, 1 200 ₽/ч. До расходов на внедрение и сопровождение.<br>Эффект нужно проверить на пилоте. Расчёт ROI сюда не входит.</p>
  <div class="year">2026</div><div class="source">Источник: scenario_P001_to_be.json и expected_public_metrics.json</div><div class="page">5</div>
 </section>
 <section class="slide technology">
- <div class="project-mark">AI</div><div class="watermark">03</div><h2>Технология следует из задачи</h2>
- <p class="tech-lead"><strong class="accent">Правила и API</strong> подходят для фиксированных проверок. <strong class="accent">OCR / LLM</strong> помогают с документами и текстом, когда результат подтверждает сотрудник.</p>
- <div class="policy-panel"><div><h3>Ручной контроль сохраняется</h3><p><strong>manual_only</strong> — выполнение остаётся за человеком.</p><p><strong>human_review</strong> — конкретный механизм проверки<br>и время на подтверждение результата.</p></div><img src="../assets/deck/X45.png" alt="Красный объёмный акцент"></div>
- <p class="tech-note">На уже оптимизированном процессе допустим вывод <strong class="accent">«менять не нужно»</strong>.</p>
+ <div class="project-mark">AI</div><div class="watermark">03</div><h2>Как выбирается технология</h2>
+ <p class="tech-lead">Фиксированные проверки можно выполнить через <strong class="accent">правила и API</strong>. Для документов и текста предлагается <strong class="accent">OCR / LLM</strong> с проверкой сотрудником.</p>
+ <div class="policy-panel"><div><h3>Что проверяет человек</h3><p><strong>manual_only</strong>: сотрудник выполняет этап вручную.</p><p><strong>human_review</strong>: нужно указать способ проверки<br>и оставить время на подтверждение результата.</p></div><img src="../assets/deck/X45.png" alt="Красный объёмный акцент"></div>
+ <p class="tech-note">Если процесс уже работает хорошо, анализ может предложить <strong class="accent">ничего не менять</strong>.</p>
  <div class="year">2026</div><div class="source">Источник: FIELD_GUIDE, TO_BE_RULES. Правила команды: RULES.md</div><div class="page">6</div>
 </section>
 <section class="slide quality">
- <div class="project-mark">AI</div><div class="watermark">04</div><h2>Проверено на данных и сценариях</h2>
- <div class="quality-row"><div class="quality-total"><strong>37</strong><h3>тестов пройдено</h3><p>Локальные проверки<br>ядра и интерфейса</p></div><div class="quality-list"><p><b>Формулы</b><span>Контрольные KPI трёх процессов</span></p><p><b>Ограничения</b><span>Политики, ручной контроль и неизменный граф</span></p><p><b>Универсальность</b><span>Новый процесс с произвольным ID</span></p><p><b>Интерфейс</b><span>Импорт, принятие, пересчёт и сброс</span></p></div></div>
- <div class="quality-bottom"><p><strong>P01–P16</strong> покрыты проверками.<br>Закрытые тесты жюри неизвестны.</p><img src="../assets/deck/X47.png" alt="Красный бумажный самолёт"></div>
+ <div class="project-mark">AI</div><div class="watermark">04</div><h2>Что проверяют тесты</h2>
+ <div class="quality-row"><div class="quality-total"><strong>37</strong><h3>тестов пройдено</h3><p>Локальные проверки<br>ядра и интерфейса</p></div><div class="quality-list"><p><b>Расчёты</b><span>KPI трёх процессов совпадают с эталоном</span></p><p><b>Правила To-Be</b><span>Политики и ручной контроль сохраняются, граф не меняется</span></p><p><b>Новые данные</b><span>Процесс с произвольным ID проходит импорт и расчёт</span></p><p><b>Интерфейс</b><span>Загрузка, принятие рекомендаций, пересчёт и сброс</span></p></div></div>
+ <div class="quality-bottom"><p>Есть проверки для <strong>P01-P16</strong>.<br>Закрытые тесты жюри ещё неизвестны.</p><img src="../assets/deck/X47.png" alt="Красный бумажный самолёт"></div>
  <div class="year">2026</div><div class="source">Источник: TESTS_PUBLIC, tests/test_acceptance.py, tests/test_ui.py</div><div class="page">7</div>
 </section>
 <section class="slide red-slide closing">
  <div class="ghost-word" aria-hidden="true">Process<br>Process<br>Process</div><div class="project-mark">AI</div><h2>Покажем на вашем процессе</h2>
- <div class="closing-copy"><p>Загрузим JSON, построим As-Is,<br>проверим рекомендации и пересчитаем To-Be.</p><div class="presenters"><strong>Каневская Елизавета</strong><strong>Ершов Илья</strong><span>Защита решения</span></div><a href="https://github.com/ferenokho95-sudo/-AI-Process-Architect-Hack-iN-Home-2026---/tree/Liz">Репозиторий проекта ↗</a></div>
+ <div class="closing-copy"><p>Загрузим новый JSON и посмотрим As-Is.<br>Затем выберем изменения и пересчитаем To-Be.</p><div class="presenters"><strong>Каневская Елизавета</strong><strong>Ершов Илья</strong><span>Защита решения</span></div><a href="https://github.com/ferenokho95-sudo/-AI-Process-Architect-Hack-iN-Home-2026---/tree/Liz">Репозиторий проекта</a></div>
  <img class="closing-art" src="../assets/deck/X56.png" alt="Объёмная композиция с красной лентой из референса">
- <div class="year">2026</div><div class="source">Учебный прототип. Код реализован Codex по поручению пользователя</div><div class="page">8</div>
+ <div class="year">2026</div><div class="source">Учебный прототип. Код подготовил Codex по поручению пользователя</div><div class="page">8</div>
 </section>
 </main><div class="footer">← → или пробел — смена слайда · Ctrl+P — печать</div>
 <script>let index=0;const slides=[...document.querySelectorAll('.slide')];function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));location.hash=String(index+1)}window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}});show(Math.max(0,Number(location.hash.slice(1)||1)-1));</script></body></html>
