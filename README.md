@@ -64,6 +64,7 @@ $env:QT_QPA_PLATFORM_PLUGIN_PATH = (Resolve-Path '.venv-windows/Lib/site-package
 - [Речь на шесть минут](docs/SPEECH_6_MIN.md)
 - [Как записать и отправить скринкаст](docs/SCREENCAST.md)
 - [Порядок защиты](docs/DEFENSE.md)
+- [Готовый промпт для помощника по проекту и вопросам жюри](docs/HACKATHON_ASSISTANT_PROMPT.txt)
 
 Состав команды: Каневская Елизавета и Ершов Илья, МГТУ СТАНКИН,
 ИДБ-24-12, 3 курс. 
