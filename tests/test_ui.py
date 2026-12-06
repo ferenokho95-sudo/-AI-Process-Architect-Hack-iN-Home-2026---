@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from streamlit.testing.v1 import AppTest
+
+APP_PATH = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 def button(app, label):
@@ -6,7 +10,7 @@ def button(app, label):
 
 
 def test_ui_control_context_reset_and_new_process():
-    app = AppTest.from_file("app.py").run(timeout=60)
+    app = AppTest.from_file(APP_PATH).run(timeout=60)
     assert not app.exception
     button(app, "Контрольный To-Be из пакета").click().run(timeout=60)
     assert not app.exception
@@ -24,7 +28,7 @@ def test_ui_control_context_reset_and_new_process():
 
 
 def test_ui_accept_and_reject():
-    app = AppTest.from_file("app.py").run(timeout=60)
+    app = AppTest.from_file(APP_PATH).run(timeout=60)
     app.button(key="accept_s1").click().run(timeout=60)
     assert not app.exception
     assert float(app.metric[3].value.replace(",", "")) > 0
@@ -33,7 +37,7 @@ def test_ui_accept_and_reject():
 
 
 def test_ui_factor_editor_and_policy_error():
-    app = AppTest.from_file("app.py").run(timeout=60)
+    app = AppTest.from_file(APP_PATH).run(timeout=60)
     app.selectbox(key="mode_processing_1_s1").select("Множитель")
     app.number_input(key="factor_processing_1_s1").set_value(0.5)
     app.text_input(key="assumption_processing_1_s1").set_value("Проверяемая гипотеза пилота")
