@@ -1,4 +1,7 @@
 .venv/
+.venv-windows/
+windows/verification/
+windows/build/
 __pycache__/
 .pytest_cache/
 *.py[cod]

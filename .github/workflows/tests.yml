@@ -1,6 +1,22 @@
 name: Acceptance checks
 on: [push, pull_request]
 jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: windows/requirements-dev.txt
+      - run: python -m pip install -r windows/requirements-dev.txt
+      - run: python -m pytest windows/tests -q --junitxml=output/windows-tests.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-acceptance-results
+          path: output/windows-tests.xml
   test:
     runs-on: ubuntu-latest
     steps:
@@ -10,7 +26,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q --junitxml=output/tests.xml
+      - run: python -m pytest tests -q --junitxml=output/tests.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:

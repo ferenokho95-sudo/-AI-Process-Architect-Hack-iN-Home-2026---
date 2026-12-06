@@ -1,0 +1,74 @@
+{
+  "process_id": "TEST-PURCHASE-2026",
+  "name": "Согласование заявки на закупку — тестовый процесс",
+  "monthly_volume": 600,
+  "hourly_cost_rub": 1500,
+  "steps": [
+    {
+      "step_id": "receive-request",
+      "name": "Регистрация заявки на закупку",
+      "role": "Координатор закупок",
+      "action_type": "registration",
+      "processing_min": 10,
+      "waiting_min": 15,
+      "error_rate": 0.02,
+      "automation_policy": "allow",
+      "next_steps": ["check-documents"]
+    },
+    {
+      "step_id": "check-documents",
+      "name": "Проверка документов поставщика",
+      "role": "Специалист по закупкам",
+      "action_type": "document_check",
+      "processing_min": 20,
+      "waiting_min": 60,
+      "error_rate": 0.08,
+      "automation_policy": "human_review",
+      "next_steps": ["validate-budget"]
+    },
+    {
+      "step_id": "validate-budget",
+      "name": "Проверка лимитов бюджета",
+      "role": "Финансовый аналитик",
+      "action_type": "validation",
+      "processing_min": 12,
+      "waiting_min": 30,
+      "error_rate": 0.03,
+      "automation_policy": "allow",
+      "next_steps": ["approve-purchase"]
+    },
+    {
+      "step_id": "approve-purchase",
+      "name": "Согласование закупки руководителем",
+      "role": "Руководитель подразделения",
+      "action_type": "approval",
+      "processing_min": 15,
+      "waiting_min": 180,
+      "error_rate": 0.01,
+      "automation_policy": "manual_only",
+      "next_steps": ["notify-requester"]
+    },
+    {
+      "step_id": "notify-requester",
+      "name": "Уведомление инициатора о решении",
+      "role": "Координатор закупок",
+      "action_type": "notification",
+      "processing_min": 6,
+      "waiting_min": 10,
+      "error_rate": 0.01,
+      "automation_policy": "allow",
+      "next_steps": ["archive-record"]
+    },
+    {
+      "step_id": "archive-record",
+      "name": "Архивирование карточки закупки",
+      "role": "Оператор",
+      "action_type": "archive",
+      "processing_min": 2,
+      "waiting_min": 0,
+      "error_rate": 0,
+      "automation_policy": "allow",
+      "next_steps": []
+    }
+  ]
+}

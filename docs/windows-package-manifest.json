@@ -1,0 +1,176 @@
+{
+  "source_archive": "AI-Process-Architect-Windows.zip",
+  "archive_sha256": "4efd9cdfd7cc5719f05f5561187b265051e70590abaee0c72fdd44fd840bad43",
+  "files": [
+    {
+      "path": "app.py",
+      "bytes": 29616,
+      "sha256": "9ae45ce02803d51b2e5bade71d9ba1ec3bb36af9b71a89b297366a598804620a"
+    },
+    {
+      "path": "build.ps1",
+      "bytes": 432,
+      "sha256": "e7e61a8b07b45653fc7c38c78581e4a5c300d93cdb19a45f67100b15d5b9f7b9"
+    },
+    {
+      "path": "core.py",
+      "bytes": 17163,
+      "sha256": "2db23dc5bebf2bb09e50204b525d8bf6a7296813827725ea9769d34a501ad981"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 6206,
+      "sha256": "7e65869f029ffdc42452d9821279a85a33d70b5fa268055610b52f5b6cf76f9e"
+    },
+    {
+      "path": "desktop_ui.py",
+      "bytes": 21781,
+      "sha256": "6271983bcc1d626fba52653adf1c4499c1af1f605e0f6abfd0b00ab22203a041"
+    },
+    {
+      "path": "process.schema.json",
+      "bytes": 1597,
+      "sha256": "c671fa68da0fe81814200ac90853decb6e69c106f38a9f49d5e88a387653efdd"
+    },
+    {
+      "path": "PRODUCT.md",
+      "bytes": 1742,
+      "sha256": "6fda8c60fca4d02b13564d6fa6498afd9a422f6268ab98ae4e95c99215d62f1c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13230,
+      "sha256": "50456ab52e80c7901686df2059b994cb988dcf4ab8398790f5b673e9218b6ee9"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 54,
+      "sha256": "357bea5fb53c12a8d49e3556196ebba92255e67d850393c7036570a4ad3de77b"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 27,
+      "sha256": "dbba7400db180ab0a3fda7db65182c8c6526d10cff6b24d7ee0aa945f4a95d9b"
+    },
+    {
+      "path": "run.cmd",
+      "bytes": 340,
+      "sha256": "6d011496de79d78bc27616a400eff3011cdde4f33828e400e0b44c80c4c08b14"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1053,
+      "sha256": "3f15d3f2f42339b02aef3ffd0b515b6c9da1b8b80f6e3107ab7d0a673284ffd0"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 3846,
+      "sha256": "8930704950b6af1e4e57dd9e461401ba8222c87c00dfdfdf1d1c1e8562e2e4c2"
+    },
+    {
+      "path": "verify_exe.py",
+      "bytes": 3680,
+      "sha256": "47b103818a730d3ff437908add4e05f8dc2058bcf01df2c68fc77ccd70adfc25"
+    },
+    {
+      "path": "verify_ui.py",
+      "bytes": 1156,
+      "sha256": "0cccc4ed5d074d255ca270eaf1e4196b59f88ce231d4e6ac5b75cfcc9cd9f0c6"
+    },
+    {
+      "path": "examples/branching.json",
+      "bytes": 2004,
+      "sha256": "bb21d3cfe270f5178b9c309b74afe02dda90c3f37866404485e1e9e897cf201f"
+    },
+    {
+      "path": "examples/invalid-link.json",
+      "bytes": 2019,
+      "sha256": "45f666eb8696a75a1b51c954ab08910ba60686683df2e40be3202bea629a7a2c"
+    },
+    {
+      "path": "examples/optimized.json",
+      "bytes": 2102,
+      "sha256": "c5fb84098ccbde37f2538579f46f88dcf77bb1f7b5a2764c6e475bcc641b0f25"
+    },
+    {
+      "path": "examples/P001-control-scenario.json",
+      "bytes": 6202,
+      "sha256": "9b5d93ffda018dbf03b2e865b380d34a9e38cce0fb8b92a579272ee5f2266a82"
+    },
+    {
+      "path": "examples/P001.json",
+      "bytes": 2009,
+      "sha256": "451bebb858ba4bff8c90b542df7ca8e17ec91226e5179850268e771ad470a0d2"
+    },
+    {
+      "path": "examples/test-process.json",
+      "bytes": 2427,
+      "sha256": "5a153d1f409ee24c0ae7b29f9d91d081c6b326c9f4b77479895c3caf2b7c0af4"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 162,
+      "sha256": "e1e743da17930ad4d240cd65dcdd3b0f9e9b167a62eada8afce9505346acb819"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 7260,
+      "sha256": "213b91bc5059fe713ba907be1918e03eb9c1309f9532c213df5de1d60b385f16"
+    },
+    {
+      "path": "tests/test_ui.py",
+      "bytes": 5294,
+      "sha256": "521c21e21c3206114eacb05ef6fb43e40efcaf15aeaf62e413ae6392e9a1d1e1"
+    },
+    {
+      "path": "licenses/GPL-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "licenses/LGPL-3.0.txt",
+      "bytes": 7652,
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "path": "licenses/Python-LICENSE.txt",
+      "bytes": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    },
+    {
+      "path": "licenses/PyInstaller/COPYING.txt",
+      "bytes": 32604,
+      "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+    },
+    {
+      "path": "licenses/PySide6/LicenseRef-Qt-Commercial.txt",
+      "bytes": 470,
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    {
+      "path": "licenses/Shiboken6/LicenseRef-Qt-Commercial.txt",
+      "bytes": 470,
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3"
+    },
+    {
+      "path": ".impeccable/design.json",
+      "bytes": 1601,
+      "sha256": "524ecc1830bea49ab18b7e0b58f762ac5db49919399bebda5aa58c6b11354459"
+    },
+    {
+      "path": "assets/fonts/InterVariable.ttf",
+      "bytes": 879708,
+      "sha256": "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf"
+    },
+    {
+      "path": "assets/fonts/OFL-Inter.txt",
+      "bytes": 4380,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "path": "dist/Cards/AI Process Architect.exe",
+      "bytes": 47164046,
+      "sha256": "19cd30bcd3ca9e8b1e34192f1dc8dd37d8aa3dbc1a3e5ba1ea4cdb7e0109848c"
+    }
+  ]
+}

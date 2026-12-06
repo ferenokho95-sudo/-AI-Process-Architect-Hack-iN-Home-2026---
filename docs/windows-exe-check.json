@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "window_title": "Обработка корпоративной заявки — AI Process Architect",
+  "exit_code": 0,
+  "exe_bytes": 47164046,
+  "scenario": "P001-control-scenario.json"
+}

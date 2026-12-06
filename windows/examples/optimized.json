@@ -1,0 +1,78 @@
+{
+  "process_id": "OPT-unknown",
+  "name": "Уже оптимизированный процесс",
+  "monthly_volume": 1000,
+  "hourly_cost_rub": 1200,
+  "steps": [
+    {
+      "step_id": "optimized-0",
+      "name": "Регистрация заявки",
+      "role": "Оператор",
+      "action_type": "registration",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "allow",
+      "next_steps": [
+        "optimized-1"
+      ]
+    },
+    {
+      "step_id": "optimized-1",
+      "name": "Проверка документов",
+      "role": "Специалист",
+      "action_type": "document_check",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "human_review",
+      "next_steps": [
+        "optimized-2"
+      ]
+    },
+    {
+      "step_id": "optimized-2",
+      "name": "Проверка данных",
+      "role": "Аналитик",
+      "action_type": "validation",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "allow",
+      "next_steps": [
+        "optimized-3"
+      ]
+    },
+    {
+      "step_id": "optimized-3",
+      "name": "Оценка рисков",
+      "role": "Риск-менеджер",
+      "action_type": "risk_assessment",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "manual_only",
+      "next_steps": [
+        "optimized-4"
+      ]
+    },
+    {
+      "step_id": "optimized-4",
+      "name": "Согласование решения",
+      "role": "Руководитель",
+      "action_type": "approval",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "manual_only",
+      "next_steps": [
+        "optimized-5"
+      ]
+    },
+    {
+      "step_id": "optimized-5",
+      "name": "Уведомление заявителя",
+      "role": "Оператор",
+      "action_type": "notification",
+      "processing_min": 1,
+      "waiting_min": 0,
+      "automation_policy": "allow",
+      "next_steps": []
+    }
+  ]
+}

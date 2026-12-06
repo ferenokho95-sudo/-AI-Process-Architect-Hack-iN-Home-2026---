@@ -1,0 +1,199 @@
+{
+  "format": "ai-process-architect-scenario-v1",
+  "as_is": {
+    "process_id": "P001",
+    "name": "Обработка корпоративной заявки",
+    "monthly_volume": 1000,
+    "hourly_cost_rub": 1200,
+    "steps": [
+      {
+        "step_id": "S1",
+        "name": "Регистрация заявки",
+        "role": "Оператор",
+        "action_type": "registration",
+        "processing_min": 8,
+        "waiting_min": 12,
+        "automation_policy": "allow",
+        "next_steps": [
+          "S2"
+        ]
+      },
+      {
+        "step_id": "S2",
+        "name": "Проверка документов",
+        "role": "Специалист",
+        "action_type": "document_check",
+        "processing_min": 18,
+        "waiting_min": 40,
+        "automation_policy": "human_review",
+        "next_steps": [
+          "S3"
+        ]
+      },
+      {
+        "step_id": "S3",
+        "name": "Проверка данных",
+        "role": "Аналитик",
+        "action_type": "validation",
+        "processing_min": 12,
+        "waiting_min": 8,
+        "automation_policy": "allow",
+        "next_steps": [
+          "S4"
+        ]
+      },
+      {
+        "step_id": "S4",
+        "name": "Оценка рисков",
+        "role": "Риск-менеджер",
+        "action_type": "risk_assessment",
+        "processing_min": 15,
+        "waiting_min": 60,
+        "automation_policy": "manual_only",
+        "next_steps": [
+          "S5"
+        ]
+      },
+      {
+        "step_id": "S5",
+        "name": "Согласование решения",
+        "role": "Руководитель",
+        "action_type": "approval",
+        "processing_min": 10,
+        "waiting_min": 120,
+        "automation_policy": "manual_only",
+        "next_steps": [
+          "S6"
+        ]
+      },
+      {
+        "step_id": "S6",
+        "name": "Уведомление заявителя",
+        "role": "Оператор",
+        "action_type": "notification",
+        "processing_min": 5,
+        "waiting_min": 5,
+        "automation_policy": "allow",
+        "next_steps": []
+      }
+    ]
+  },
+  "to_be": {
+    "process_id": "P001",
+    "name": "Обработка корпоративной заявки",
+    "monthly_volume": 1000,
+    "hourly_cost_rub": 1200,
+    "steps": [
+      {
+        "step_id": "S1",
+        "name": "Регистрация заявки",
+        "role": "Оператор",
+        "action_type": "registration",
+        "processing_min": 3,
+        "waiting_min": 6,
+        "automation_policy": "allow",
+        "next_steps": [
+          "S2"
+        ]
+      },
+      {
+        "step_id": "S2",
+        "name": "Проверка документов",
+        "role": "Специалист",
+        "action_type": "document_check",
+        "processing_min": 8,
+        "waiting_min": 25,
+        "automation_policy": "human_review",
+        "next_steps": [
+          "S3"
+        ]
+      },
+      {
+        "step_id": "S3",
+        "name": "Проверка данных",
+        "role": "Аналитик",
+        "action_type": "validation",
+        "processing_min": 4,
+        "waiting_min": 5,
+        "automation_policy": "allow",
+        "next_steps": [
+          "S4"
+        ]
+      },
+      {
+        "step_id": "S4",
+        "name": "Оценка рисков",
+        "role": "Риск-менеджер",
+        "action_type": "risk_assessment",
+        "processing_min": 15,
+        "waiting_min": 50,
+        "automation_policy": "manual_only",
+        "next_steps": [
+          "S5"
+        ]
+      },
+      {
+        "step_id": "S5",
+        "name": "Согласование решения",
+        "role": "Руководитель",
+        "action_type": "approval",
+        "processing_min": 10,
+        "waiting_min": 115,
+        "automation_policy": "manual_only",
+        "next_steps": [
+          "S6"
+        ]
+      },
+      {
+        "step_id": "S6",
+        "name": "Уведомление заявителя",
+        "role": "Оператор",
+        "action_type": "notification",
+        "processing_min": 2,
+        "waiting_min": 5,
+        "automation_policy": "allow",
+        "next_steps": []
+      }
+    ]
+  },
+  "volume": 1000,
+  "rate": 1200,
+  "edits": {
+    "S1": {
+      "technology": "API",
+      "review_min": 0,
+      "review_method": "",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    },
+    "S2": {
+      "technology": "OCR + проверка",
+      "review_min": 2,
+      "review_method": "Сотрудник сверяет документ и подтверждает",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    },
+    "S3": {
+      "technology": "Правила",
+      "review_min": 0,
+      "review_method": "",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    },
+    "S4": {
+      "technology": "Вручную",
+      "review_min": 0,
+      "review_method": "",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    },
+    "S5": {
+      "technology": "Вручную",
+      "review_min": 0,
+      "review_method": "",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    },
+    "S6": {
+      "technology": "API",
+      "review_min": 0,
+      "review_method": "",
+      "reason": "Контрольные допущения примера. Ожидание — отдельная пользовательская гипотеза."
+    }
+  }
+}
