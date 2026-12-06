@@ -3,62 +3,71 @@
 <title>AI Process Architect: защита</title><link rel="stylesheet" href="presentation.css"></head><body><main>
 <section class="slide cover dark active">
  <div class="cover-label">HACK IN HOME 2026</div><img class="cover-art" src="../assets/deck/X0.png" alt="3D-композиция из предоставленного референса">
- <div class="cover-text"><h1>AI Process<br>Architect</h1><p>Расчёт трудозатрат<br>и вариантов оптимизации</p></div>
- <div class="cover-team">Каневская Елизавета<br>Ершов Илья</div><div class="disclosure">Учебный прототип. Синтетические данные</div>
+ <div class="cover-text"><h1>AI Process<br>Architect</h1><p>Кейс «ИИ-архитектор бизнес-процессов»<br>Расчёт трудозатрат и вариантов оптимизации</p></div>
+ <div class="cover-team">Каневская Елизавета<br>Ершов Илья</div>
 </section>
 <section class="slide red-slide intro">
  <div class="project-mark">AI</div><h2>О проекте</h2><p class="intro-copy"><strong>AI Process Architect</strong> помогает аналитику найти задержки в процессе и сравнить варианты его улучшения.</p>
- <p class="intro-second">В приложении можно посмотреть <strong>As-Is</strong>, выбрать изменения для <strong>To-Be</strong> и пересчитать KPI по открытым формулам. У каждой технологии есть обоснование. Изменения принимает аналитик.</p>
+ <p class="intro-second">Приложение строит <strong>As-Is</strong> из JSON, объясняет рекомендации и пересчитывает <strong>To-Be</strong>. Аналитик проверяет допущения и сам принимает изменения.</p>
  <div class="intro-stats"><div><i></i><b>5</b><span>функций в MVP</span></div><div><i></i><b>30</b><span>этапов максимум</span></div></div>
- <img class="intro-art" src="../assets/deck/X24.png" alt="Абстрактная объёмная композиция из референса">
- <div class="year">2026</div><div class="source">Источник: бриф кейса и официальный process.schema.json</div><div class="page">2</div>
+ <img class="intro-art" src="../assets/deck/X24.png" alt="Объёмная композиция из референса">
 </section>
 <section class="slide features">
  <div class="project-mark">AI</div><div class="watermark">01</div><h2>Пять функций в MVP</h2>
  <div class="feature-grid">
-  <article class="feature"><h3>Импорт<br>и валидация</h3><p>JSON по схеме,<br>проверка связей</p><img src="../assets/deck/X7.png" alt="Ноутбук"></article>
+  <article class="feature"><h3>Импорт<br>и валидация</h3><p>Поля JSON,<br>связи и циклы</p><img src="../assets/deck/X7.png" alt="Ноутбук"></article>
   <article class="feature"><h3>Модель<br>As-Is</h3><p>Этапы, роли,<br>работа и ожидание</p><img src="../assets/deck/X15.png" alt="Приложение"></article>
-  <article class="feature"><h3>Объяснимый<br>анализ</h3><p>Причины проблемы,<br>решение и риски</p><img src="../assets/deck/X34.png" alt="Диалоговые блоки"></article>
-  <article class="feature"><h3>Вариант<br>To-Be</h3><p>Тот же граф,<br>новые параметры</p><img src="../assets/deck/X17.png" alt="Ручной контроль"></article>
-  <article class="feature"><h3>Калькулятор<br>эффектов</h3><p>Редактируемые<br>допущения и KPI</p><img src="../assets/deck/X11.png" alt="Калькулятор"></article>
- </div><p class="feature-note">Для запуска не нужны системы банка или ключи API.<br>Анализ работает по правилам команды, без вызова LLM.</p>
- <div class="year">2026</div><div class="source">Источник: требования MVP. Реализация: app.py, architect/core.py</div><div class="page">3</div>
+  <article class="feature"><h3>Объяснимый<br>анализ</h3><p>Причина, технология,<br>допущение и риск</p><img src="../assets/deck/X34.png" alt="Диалоговые блоки"></article>
+  <article class="feature"><h3>Вариант<br>To-Be</h3><p>Тот же граф,<br>новое время этапов</p><img src="../assets/deck/X17.png" alt="Ручной контроль"></article>
+  <article class="feature"><h3>Калькулятор<br>эффектов</h3><p>Общий объём,<br>ставка и сравнение</p><img src="../assets/deck/X11.png" alt="Калькулятор"></article>
+ </div><p class="feature-note">Готовый EXE работает локально.<br>Для демонстрации не нужны интернет или ключи API.</p>
+</section>
+<section class="slide architecture">
+ <div class="project-mark">AI</div><div class="watermark">02</div><h2>Архитектура системы</h2>
+ <div class="architecture-flow">
+  <article><span>ВХОД</span><h3>JSON</h3><p>Процесс<br>или сценарий</p></article><b class="flow-arrow">→</b>
+  <article><span>CORE.PY</span><h3>Проверки</h3><p>Поля и граф<br>Снимок As-Is</p></article><b class="flow-arrow">→</b>
+  <article><span>APP.PY</span><h3>Редактор</h3><p>Рекомендации<br>Подтверждение</p></article><b class="flow-arrow">→</b>
+  <article><span>CORE.PY + QT</span><h3>Результат</h3><p>To-Be и KPI<br>Сохранение JSON</p></article>
+ </div>
+ <div class="stack"><h3>Python 3.11+ / PySide6 / Qt Widgets</h3><p>Qt Graphics рисует схему, Decimal считает эффект.<br>PyInstaller собирает EXE, pytest и QtTest проверяют поведение.</p></div>
+ <p class="architecture-note">Интерфейс и расчёты разделены. Правила анализа выполняются локально.<br>Рекомендации API, OCR и LLM описывают возможное внедрение.</p>
 </section>
 <section class="slide model">
- <div class="project-mark">AI</div><div class="watermark">02</div><h2>Как строится To-Be</h2>
- <div class="model-copy"><p>Каждый сценарий использует <strong class="accent">исходные значения As-Is</strong>. Правки To-Be их не перезаписывают.</p>
- <p>Пользователь выбирает рекомендации и задаёт время или коэффициенты. Приложение сохраняет <strong>этапы, связи и политики</strong>.</p>
- <p>Объём и ставка одинаковы для обеих моделей. Для изменения ожидания нужно <strong>отдельное объяснение</strong>.</p></div>
+ <div class="project-mark">AI</div><div class="watermark">03</div><h2>Как строится To-Be</h2>
+ <div class="model-copy"><p><strong class="accent">«Подставить рекомендацию»</strong><br>заполняет редактор. KPI пока прежние.</p>
+ <p><strong>«Применить к To-Be»</strong><br>сохраняет проверенные параметры и пересчитывает результат.</p>
+ <p>As-Is остаётся исходной точкой. Этапы, связи и политики сохраняются. Объём и ставка общие для сравнения.</p></div>
  <img class="model-art" src="../assets/deck/X30.png" alt="Многослойная 3D-модель из референса">
- <div class="year">2026</div><div class="source">Источник: TO_BE_RULES, CALCULATION_RULES</div><div class="page">4</div>
 </section>
 <section class="slide dark effect">
- <div class="project-mark">AI</div><h2>Расчёт на контрольном примере</h2><p class="effect-subtitle">P001 с заданными организаторами допущениями</p>
+ <div class="project-mark">AI</div><h2>Расчёт на контрольном примере</h2><p class="effect-subtitle">P001-control-scenario.json, заданный сценарий оптимизации</p>
  <div class="effect-main"><div class="cycle"><div><span>As-Is</span><strong>313</strong><small>минут на заявку</small></div><div class="cycle-arrow">→</div><div><span>To-Be</span><strong>248</strong><small>минут на заявку</small></div></div>
  <table><tr><th>На один экземпляр</th><th>As-Is</th><th>To-Be</th></tr><tr><td>Работа, мин</td><td>68</td><td>42</td></tr><tr><td>Ожидание, мин</td><td>245</td><td>206</td></tr></table></div>
  <div class="effect-savings"><strong>433,33 ч</strong><span>экономия времени в месяц</span><strong class="accent">520 000 ₽</strong><span>валовая экономия в месяц</span></div>
  <img class="effect-art" src="../assets/deck/X19.png" alt="Объёмные монеты из референса">
  <p class="effect-caveat">1 000 операций/мес, 1 200 ₽/ч. До расходов на внедрение и сопровождение.<br>Эффект нужно проверить на пилоте. Расчёт ROI сюда не входит.</p>
- <div class="year">2026</div><div class="source">Источник: scenario_P001_to_be.json и expected_public_metrics.json</div><div class="page">5</div>
 </section>
 <section class="slide technology">
- <div class="project-mark">AI</div><div class="watermark">03</div><h2>Как выбирается технология</h2>
- <p class="tech-lead">Фиксированные проверки можно выполнить через <strong class="accent">правила и API</strong>. Для документов и текста предлагается <strong class="accent">OCR / LLM</strong> с проверкой сотрудником.</p>
- <div class="policy-panel"><div><h3>Что проверяет человек</h3><p><strong>manual_only</strong>: сотрудник выполняет этап вручную.</p><p><strong>human_review</strong>: нужно указать способ проверки<br>и оставить время на подтверждение результата.</p></div><img src="../assets/deck/X45.png" alt="Красный объёмный акцент"></div>
- <p class="tech-note">Если процесс уже работает хорошо, анализ может предложить <strong class="accent">ничего не менять</strong>.</p>
- <div class="year">2026</div><div class="source">Источник: FIELD_GUIDE, TO_BE_RULES. Правила команды: RULES.md</div><div class="page">6</div>
+ <div class="project-mark">AI</div><div class="watermark">04</div><h2>Как выбирается технология</h2>
+ <p class="tech-lead">Для повторяемой передачи данных предлагается <strong class="accent">API</strong>, для формальных проверок — <strong class="accent">правила</strong>, для документов — <strong class="accent">OCR с проверкой</strong>. Коэффициенты можно изменить.</p>
+ <div class="policy-panel"><div><h3>Что проверяет человек</h3><p><strong>manual_only</strong>: выполнение остаётся ручным.</p><p><strong>human_review</strong>: задаются способ и время проверки.<br>Оно уже входит в активное время этапа.</p></div><img src="../assets/deck/X45.png" alt="Красный объёмный акцент"></div>
+ <p class="tech-note">Сокращение ожидания требует организационного обоснования.<br>Если оснований для изменений нет, время остаётся прежним.</p>
 </section>
-<section class="slide quality">
- <div class="project-mark">AI</div><div class="watermark">04</div><h2>Что проверяют тесты</h2>
- <div class="quality-row"><div class="quality-total"><strong>37</strong><h3>тестов пройдено</h3><p>Локальные проверки<br>ядра и интерфейса</p></div><div class="quality-list"><p><b>Расчёты</b><span>KPI трёх процессов совпадают с эталоном</span></p><p><b>Правила To-Be</b><span>Политики и ручной контроль сохраняются, граф не меняется</span></p><p><b>Новые данные</b><span>Процесс с произвольным ID проходит импорт и расчёт</span></p><p><b>Интерфейс</b><span>Загрузка, принятие рекомендаций, пересчёт и сброс</span></p></div></div>
- <div class="quality-bottom"><p>Есть проверки для <strong>P01-P16</strong>.<br>Закрытые тесты жюри ещё неизвестны.</p><img src="../assets/deck/X47.png" alt="Красный бумажный самолёт"></div>
- <div class="year">2026</div><div class="source">Источник: TESTS_PUBLIC, tests/test_acceptance.py, tests/test_ui.py</div><div class="page">7</div>
+<section class="slide dark demonstration">
+ <div class="project-mark">AI</div><h2>Результат в приложении</h2>
+ <img class="application-shot" src="media/windows-control.png" alt="Скриншот запущенного EXE: схема P001 и контрольное сравнение As-Is и To-Be">
+ <div class="demo-copy"><h3>Открыт готовый EXE</h3><p>Схема построена из файла P001.</p><p>Показаны исходное и новое время.</p><p><strong class="accent">313 → 248 мин</strong><br>Контрольный сценарий.</p><p>Сценарий сохраняется в JSON и открывается повторно.</p></div>
 </section>
-<section class="slide red-slide closing">
- <div class="ghost-word" aria-hidden="true">Process<br>Process<br>Process</div><div class="project-mark">AI</div><h2>Покажем на вашем процессе</h2>
- <div class="closing-copy"><p>Загрузим новый JSON и посмотрим As-Is.<br>Затем выберем изменения и пересчитаем To-Be.</p><div class="presenters"><strong>Каневская Елизавета</strong><strong>Ершов Илья</strong><span>Защита решения</span></div><a href="https://github.com/ferenokho95-sudo/-AI-Process-Architect-Hack-iN-Home-2026---/tree/Liz">Репозиторий проекта</a></div>
+<section class="slide quality criteria">
+ <div class="project-mark">AI</div><div class="watermark">05</div><h2>Проверки и критерии кейса</h2>
+ <div class="criteria-layout"><div class="quality-total"><strong>44</strong><h3>локальных теста<br>пройдено</h3><p>Ядро и интерфейс Windows.<br>EXE также запущен отдельно.</p><p class="test-limit">Официальный формат To-Be<br>нуждается в адаптере.<br>Закрытые тесты неизвестны.</p></div>
+ <div class="criteria-list"><h3>Вес критериев из брифа, баллы</h3><p><b>20</b><span><strong>Полнота MVP</strong> — пять функций</span></p><p><b>20</b><span><strong>Работоспособность</strong> — тесты и запуск EXE</span></p><p><b>20</b><span><strong>Оптимизация</strong> — гипотезы и сравнение KPI</span></p><p><b>10</b><span><strong>Технологии</strong> — причины выбора и контроль</span></p><p><b>10</b><span><strong>UX</strong> — схема, редактор и подтверждение</span></p><p><b>10</b><span><strong>Оригинальность</strong> — изменение объёма и ставки</span></p><p><b>10</b><span><strong>Документация</strong> — запуск и материалы защиты</span></p></div></div>
+</section>
+<section class="slide red-slide closing team-slide">
+ <div class="ghost-word" aria-hidden="true">Process<br>Process<br>Process</div><div class="project-mark">AI</div><h2>Состав команды</h2>
+ <div class="team-members"><article><h3>Каневская Елизавета</h3><p>МГТУ СТАНКИН<br>Группа ИДБ-24-12<br>3 курс</p></article><article><h3>Ершов Илья</h3><p>МГТУ СТАНКИН<br>Группа ИДБ-24-12<br>3 курс</p></article></div>
  <img class="closing-art" src="../assets/deck/X56.png" alt="Объёмная композиция с красной лентой из референса">
- <div class="year">2026</div><div class="source">Учебный прототип. Код подготовил Codex по поручению пользователя</div><div class="page">8</div>
 </section>
-</main><div class="footer">← → или пробел — смена слайда · Ctrl+P — печать</div>
+</main>
 <script>let index=0;const slides=[...document.querySelectorAll('.slide')];function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));location.hash=String(index+1)}window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}});show(Math.max(0,Number(location.hash.slice(1)||1)-1));</script></body></html>
